@@ -36,7 +36,7 @@ const words=["Я тебя обожаю","I love you","Te amo","Ti amo","Je t’a
 const message='Мин сине яратам';
 const intro=document.getElementById('intro'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),hint=document.getElementById('hint');
 let pieces=[],startTime=0,raf=0,finished=false;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function inHeart(px,py){const a=px*px+py*py-1;return a*a*a-px*px*py*py*py<=0}
 function resizeCanvas(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);build(w,h)}
 function build(w,h){
@@ -75,7 +75,7 @@ function build(w,h){
 }
 function draw(now){
   if(!startTime)startTime=now;
-  const elapsed=reduced?1e6:now-startTime,w=innerWidth,h=innerHeight;
+  const elapsed=now-startTime,w=innerWidth,h=innerHeight;
   ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
   const heartDuration=pieces[pieces.length-1].delay;
   for(const p of pieces){
